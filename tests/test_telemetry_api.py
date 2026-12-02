@@ -1,4 +1,4 @@
-from datetime import datetime, timezone
+from datetime import UTC, datetime
 
 import pandas as pd
 import pytest
@@ -33,7 +33,7 @@ def _processed_frame() -> pd.DataFrame:
 
 def _reading(second: int, device_uuid: str) -> telemetry.GyroReading:
     return telemetry.GyroReading(
-        timestamp=datetime(2026, 12, 2, 7, 0, second, tzinfo=timezone.utc),
+        timestamp=datetime(2026, 12, 2, 7, 0, second, tzinfo=UTC),
         device_uuid=device_uuid,
         gyr_x=1.1,
         gyr_y=2.2,
